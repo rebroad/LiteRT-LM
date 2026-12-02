@@ -23,6 +23,13 @@ cc_binary(
     name = "litertlm_jni",
     srcs = ["litertlm.cc"],
     linkshared = 1,
+    linkopts = select({
+        "@platforms//os:android": [
+            "-Wl,-z,max-page-size=16384",
+            "-Wl,-z,common-page-size=16384",
+        ],
+        "//conditions:default": [],
+    }),
     deps = [
         "@com_google_absl//absl/base:log_severity",
         "@com_google_absl//absl/container:flat_hash_map",
